@@ -1,0 +1,40 @@
+THEZENYX CLEAN CHAT 1.0  |  OBS Studio 33 x64  |  Windows
+========================================================
+
+Ukrywa karuzelę rankingów Twitcha pod nagłówkiem Stream Chat w panelach
+przeglądarkowych OBS. Dotyczy wszystkich plansz tego rankingu. Zachowuje
+wiadomości, pole pisania i nagłówek. Osobne promocje Twitcha pozostają.
+Nie zmienia czatu widzów na Twitchu ani źródeł przeglądarkowych na scenie.
+
+Przełącznik
+W OBS otwórz Tools / Narzędzia i wybierz „TheZenyx • Ukryj rankingi czatu Twitch”.
+Zaznaczona pozycja oznacza, że wtyczka ukrywa ranking. Wybór jest zapamiętany.
+Po otwarciu nowego panelu ukrycie może zająć około dwóch sekund.
+
+Instalacja
+Na komputerze TheZenyx wtyczka jest już zainstalowana. Drugiej kopii nie potrzeba.
+Na innym komputerze rozpakuj cały ZIP, zamknij OBS i uruchom Instaluj.cmd.
+Przy odmowie zapisu do ProgramData uruchom instalator jako administrator.
+Dla niestandardowej lokalizacji OBS można ręcznie skopiować bin i data do
+C:\ProgramData\obs-studio\plugins\zenyx-clean-chat\
+Docelowa biblioteka ma pełną ścieżkę
+C:\ProgramData\obs-studio\plugins\zenyx-clean-chat\bin\64bit\zenyx-clean-chat.dll
+
+Usuwanie
+Zamknij OBS i uruchom Odinstaluj.cmd z rozpakowanej paczki. Skrypt usuwa
+wyłącznie zgodną bibliotekę tej wersji, pozostawia ustawienia i inne pliki.
+
+Zgodność
+Sprawdzono na OBS 33.0.3 x64, obs-browser 2.27.6 i Qt 6.11.1 pod Windows.
+Wymagany obs-browser. Inne wersje mogą wymagać przebudowania wtyczki.
+Zmiany w układzie Twitcha mogą wymagać aktualizacji reguły CSS.
+Biblioteka nie jest podpisana cyfrowo. Plik SHA256.txt zawiera sumę DLL.
+
+Źródła i budowanie
+W folderze src jest kod C++ oraz skrypt do Visual Studio 18 Build Tools.
+Potrzebne są nagłówki i biblioteki importowe Qt Base 6.11.1 MSVC x64
+w src\SDK\include i src\SDK\lib. Przy innej instalacji zmień ścieżkę
+do vcvars64.bat w build.cmd i uruchom skrypt z folderu src.
+Interfejs QCefWidget według obsproject/obs-browser, panel/browser-panel.hpp.
+https://github.com/obsproject/obs-browser/blob/master/panel/browser-panel.hpp
+Kod wtyczki udostępniony na warunkach GNU GPL w wersji 2 lub nowszej.
